@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected publications by Puyang Liu on urban climate, extreme weather, and building energy.">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Publications | Puyang Liu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --ink: #192522;
+      --muted: #52605b;
+      --accent: #1d685a;
+      --line: #d8ded7;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .page, .footer-inner {
+      width: min(100% - 48px, 1080px);
+      margin-inline: auto;
+    }
+    .masthead {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      padding-block: 14px;
+    }
+    .wordmark {
+      color: var(--ink);
+      font: 700 1.28rem/1.2 var(--serif);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav, .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+    }
+    .site-nav a {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      letter-spacing: .025em;
+      text-decoration: none;
+      padding-block: 4px;
+    }
+    .site-nav a:hover, .site-nav [aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(130px, 19vw, 220px);
+      align-items: center;
+      gap: 32px;
+      padding-block: clamp(42px, 8vw, 94px) clamp(30px, 5vw, 62px);
+    }
+    h1, h2, h3 { margin-block: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .99; letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.2; }
+    h3 { font-size: 1.12rem; line-height: 1.4; }
+    .affiliation { font-size: clamp(1rem, 1.9vw, 1.24rem); color: var(--muted); margin: 16px 0 20px; }
+    .affiliation a { color: inherit; }
+    .profile-links a {
+      font-size: .92rem;
+      font-weight: 650;
+    }
+    .portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #e2ebe4;
+      background-image: repeating-radial-gradient(ellipse at 20% 90%, transparent 0 13px, #bccfc3 14px, transparent 15px 22px);
+      border: 1px solid #c5d7cc;
+      color: #204c40;
+      font: 400 clamp(2.2rem, 5vw, 4rem)/1 var(--serif);
+    }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .intro { max-width: 815px; font-size: clamp(1.05rem, 2vw, 1.19rem); }
+    .intro p { margin: 0 0 16px; }
+    section[id] { scroll-margin-top: 20px; }
+    .section { margin-block: clamp(42px, 6vw, 70px); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .highlights, .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+    }
+    .highlight-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .highlight-card:hover .highlight-title,
+    .highlight-card:focus-visible .highlight-title { color: var(--accent); }
+    .highlight-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2.25;
+      filter: grayscale(1);
+      transition: filter .3s ease;
+    }
+    .highlight-card:hover .highlight-media,
+    .highlight-card:focus-visible .highlight-media { filter: grayscale(0); }
+    .highlight-copy { padding: 15px 18px 16px; }
+    .highlight-copy p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+    .solar {
+      background: radial-gradient(circle at 68% 34%, #f8d390 0 11%, transparent 11.3%), linear-gradient(145deg, #f7ede0 36%, #e7ac77);
+    }
+    .solar::after {
+      content: "";
+      position: absolute;
+      inset: 43% 10% -16% 9%;
+      transform: skewX(-28deg);
+      border: 3px solid #eeede0;
+      background-color: #28556b;
+      background-image: linear-gradient(#a4c5c6 1px, transparent 1px), linear-gradient(90deg, #a4c5c6 1px, transparent 1px);
+      background-size: 23px 17px;
+      box-shadow: 0 8px 0 #25404d;
+    }
+    .heat {
+      background:
+        repeating-radial-gradient(ellipse at 83% 28%, transparent 0 15px, #fff9e08a 16px 17px, transparent 18px 27px),
+        radial-gradient(ellipse at 83% 28%, #fff199 2%, #ee9464 25%, #cf566e 50%, #504682 82%);
+    }
+    .wind {
+      background:
+        repeating-radial-gradient(ellipse at 9% 92%, transparent 0 13px, #cbf2d2a6 14px 15px, transparent 16px 34px),
+        linear-gradient(160deg, #172d53, #298579 65%, #b5d79e);
+    }
+    .peat {
+      background: repeating-linear-gradient(165deg, #0000 0 13px, #433b2f23 14px 15px, #0000 16px 29px),
+        linear-gradient(3deg, #654037 0 19%, #ae684f 20% 43%, #bda570 44% 59%, #74977b 60% 77%, #bad2ae 78%);
+    }
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { padding-block: 11px; border-bottom: 1px solid var(--line); }
+    .rows li:first-child { padding-top: 0; }
+    .rows li:last-child { border-bottom: 0; }
+    .with-date li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 12px; }
+    .date, .meta { color: var(--muted); font-size: .91rem; }
+    .date { font-variant-numeric: tabular-nums; }
+    .entry + .entry { margin-top: 20px; }
+    .entry p, .entry .meta { margin: 5px 0 0; }
+    .publications-layout {
+      display: grid;
+      grid-template-columns: minmax(140px, 205px) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(24px, 6vw, 72px);
+      margin-block: clamp(38px, 7vw, 88px);
+    }
+    .publications-layout aside { padding: 16px 16px 19px; border: 1px solid var(--line); }
+    .publications-layout aside p { margin: 5px 0 12px; }
+    .publications-layout aside .profile-links { gap: 4px 14px; }
+    .publications-title { font-size: clamp(2.8rem, 5.7vw, 4.7rem); }
+    .paper { border-top: 1px solid var(--line); padding-block: 18px; }
+    .paper h3 { font-size: 1.18rem; }
+    .paper h3 a { text-decoration-thickness: 1px; }
+    .paper p { margin: 6px 0 0; }
+    .paper details { margin-top: 7px; }
+    .paper summary { width: fit-content; cursor: pointer; color: var(--accent); }
+    .publication-group { margin-top: 30px; }
+    .publication-group h2 { margin-bottom: 10px; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-block: 21px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 670px) {
+      .masthead, .page, .footer-inner { width: calc(100% - 32px); }
+      .masthead { display: block; }
+      .site-nav { margin-top: 8px; gap: 4px 16px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; }
+      .publications-layout, .columns, .highlights { grid-template-columns: minmax(0, 1fr); }
+      .with-date li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; }
+    }
+    @media (max-width: 380px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .portrait { width: 90px; }
+    }
+    @media (hover: none) {
+      .highlight-media { filter: grayscale(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .highlight-media { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="wordmark" href="../index.html">Puyang Liu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html#news">News</a>
+        <a href="./index.html" aria-current="page">Publications</a>
+        <a href="../index.html#talks">Talks</a>
+        <a href="../index.html#teaching">Teaching</a>
+        <a href="../index.html#portfolio">Portfolio</a>
+        <a href="../index.html#cv">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page publications-layout">
+    <aside aria-label="Author information">
+      <h3>Puyang Liu</h3>
+      <p class="meta">PhD Student in Built Environment<br>National University of Singapore</p>
+      <div class="profile-links">
+        <a href="mailto:liu_puyang@u.nus.edu">Email</a>
+        <a href="https://www.linkedin.com/in/puyang-liu09/">LinkedIn</a>
+        <a href="https://github.com/puyang-liu">GitHub</a>
+      </div>
+    </aside>
+    <div>
+      <h1 class="publications-title">Publications</h1>
+
+      <section class="publication-group" aria-labelledby="journal-title">
+        <h2 id="journal-title">Journal Articles</h2>
+        <article class="paper" id="heatwave-exposure">
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S2210670726008103">Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia</a></h3>
+          <p class="meta"><strong>Liu, P.</strong>, Li, X.-X., Xin, R., Yu, J., Sahany, S., Chen, C., Moise, A. F., &amp; Chew, L. W. (2026). <em>Sustainable Cities and Society</em>, 107926.</p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Examines how climatic change, population change, and the geographic overlap between them contribute to nighttime and compound heatwave exposure in Southeast Asia.</p>
+          </details>
+          <p><a href="https://www.sciencedirect.com/science/article/pii/S2210670726008103">Read article &rarr;</a></p>
+        </article>
+        <article class="paper" id="street-canyons">
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S2666165926001730">Estimating Reynolds number scaling thresholds in urban street canyon flows using a CFD-derived generalized linear model</a></h3>
+          <p class="meta">Zhu, S., Li, H., Chen, G., <strong>Liu, P.</strong>, Ye, J., Liu, C.-H., &amp; Chew, L. W. (2026). <em>Developments in the Built Environment</em>, 27, 101015.</p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Uses computational fluid dynamics to estimate when flow patterns in reduced-scale street canyons become insensitive to changes in Reynolds number.</p>
+          </details>
+          <p><a href="https://www.sciencedirect.com/science/article/pii/S2666165926001730">Read article &rarr;</a></p>
+        </article>
+        <article class="paper" id="mubem">
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0360132326005548">Microclimate-integrated urban building energy modeling (MUBEM): Spatiotemporal analysis of climate-driven energy use in Shanghai and Singapore</a></h3>
+          <p class="meta">Jie, P., Tian, S., <strong>Liu, P.</strong>, Wang, J., Santamouris, M., Hu, M., &amp; Shi, X. (2026). <em>Building and Environment</em>, 301, 114749.</p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Integrates neighborhood-scale weather conditions into urban building energy modeling to compare patterns of energy use in Shanghai and Singapore.</p>
+          </details>
+          <p><a href="https://www.sciencedirect.com/science/article/pii/S0360132326005548">Read article &rarr;</a></p>
+        </article>
+        <article class="paper" id="future-heatwaves">
+          <h3><a href="https://www.sciencedirect.com/science/article/pii/S0048969725011386">High-resolution dynamically downscaled projections of future extreme temperatures, heatwaves and exposure in Southeast Asia</a></h3>
+          <p class="meta">Yu, J., Moise, A. F., Sahany, S., Prasanna, V., Chua, X. R., Chen, C., Hassim, M. E. E., Lim, G., Luo, F., Kumar, A., <strong>Liu, P.</strong>, &amp; Raavi, P. H. (2025). <em>Science of The Total Environment</em>, 980, 179501.</p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Uses high-resolution regional climate projections to investigate future extreme temperatures, heatwaves, and population exposure across Southeast Asia.</p>
+          </details>
+          <p><a href="https://www.sciencedirect.com/science/article/pii/S0048969725011386">Read article &rarr;</a></p>
+        </article>
+      </section>
+
+      <section class="publication-group" aria-labelledby="preprints-title">
+        <h2 id="preprints-title">Preprints</h2>
+        <article class="paper" id="rooftop-pv">
+          <h3><a href="https://doi.org/10.2139/ssrn.7231795">Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore</a></h3>
+          <p class="meta"><strong>Liu, P.</strong>, Li, X.-X., Jie, P., Xin, R., Zhu, S., &amp; Chew, L. W. (2026). <em>SSRN preprint.</em></p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Uses the WRF model with a building energy scheme to compare how different rooftop solar layouts affect urban air temperatures in Singapore at a fixed deployment fraction.</p>
+          </details>
+          <p><a href="https://doi.org/10.2139/ssrn.7231795">Read preprint on SSRN &rarr;</a></p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Puyang Liu · Singapore</span>
+      <a href="../index.html">Back to home &rarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
