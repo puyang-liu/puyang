@@ -27,6 +27,8 @@
       background: var(--paper);
       color: var(--ink);
       font: 1rem/1.65 var(--sans);
+      text-align: justify;
+      text-justify: inter-word;
     }
     a { color: var(--accent); text-underline-offset: .22em; }
     a:hover { color: var(--ink); }
@@ -129,44 +131,21 @@
     .highlight-card:hover .highlight-title,
     .highlight-card:focus-visible .highlight-title { color: var(--accent); }
     .highlight-media {
-      position: relative;
+      display: block;
       overflow: hidden;
-      aspect-ratio: 2.25;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.75;
+      object-fit: cover;
+      background: var(--tint);
       filter: grayscale(1);
       transition: filter .3s ease;
     }
+    .highlight-media.map { object-fit: contain; }
     .highlight-card:hover .highlight-media,
     .highlight-card:focus-visible .highlight-media { filter: grayscale(0); }
     .highlight-copy { padding: 15px 18px 16px; }
     .highlight-copy p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
-    .solar {
-      background: radial-gradient(circle at 68% 34%, #f8d390 0 11%, transparent 11.3%), linear-gradient(145deg, #f7ede0 36%, #e7ac77);
-    }
-    .solar::after {
-      content: "";
-      position: absolute;
-      inset: 43% 10% -16% 9%;
-      transform: skewX(-28deg);
-      border: 3px solid #eeede0;
-      background-color: #28556b;
-      background-image: linear-gradient(#a4c5c6 1px, transparent 1px), linear-gradient(90deg, #a4c5c6 1px, transparent 1px);
-      background-size: 23px 17px;
-      box-shadow: 0 8px 0 #25404d;
-    }
-    .heat {
-      background:
-        repeating-radial-gradient(ellipse at 83% 28%, transparent 0 15px, #fff9e08a 16px 17px, transparent 18px 27px),
-        radial-gradient(ellipse at 83% 28%, #fff199 2%, #ee9464 25%, #cf566e 50%, #504682 82%);
-    }
-    .wind {
-      background:
-        repeating-radial-gradient(ellipse at 9% 92%, transparent 0 13px, #cbf2d2a6 14px 15px, transparent 16px 34px),
-        linear-gradient(160deg, #172d53, #298579 65%, #b5d79e);
-    }
-    .peat {
-      background: repeating-linear-gradient(165deg, #0000 0 13px, #433b2f23 14px 15px, #0000 16px 29px),
-        linear-gradient(3deg, #654037 0 19%, #ae684f 20% 43%, #bda570 44% 59%, #74977b 60% 77%, #bad2ae 78%);
-    }
     .rows { list-style: none; margin: 0; padding: 0; }
     .rows li { padding-block: 11px; border-bottom: 1px solid var(--line); }
     .rows li:first-child { padding-top: 0; }
@@ -256,6 +235,15 @@
 
       <section class="publication-group" aria-labelledby="journal-title">
         <h2 id="journal-title">Journal Articles</h2>
+        <article class="paper" id="rooftop-pv">
+          <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Po85al8AAAAJ&amp;citation_for_view=Po85al8AAAAJ:u5HHmVD_uO8C">Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore</a></h3>
+          <p class="meta"><strong>Liu, P.</strong>, Li, X.-X., Jie, P., Xin, R., Zhu, S., &amp; Chew, L. W. (2026). <em>Sustainable Cities and Society</em>, 153, 108143.</p>
+          <details>
+            <summary>Research summary</summary>
+            <p>Uses the WRF model with a building energy scheme to compare how different rooftop solar layouts affect urban air temperatures in Singapore at a fixed deployment fraction.</p>
+          </details>
+          <p><a href="https://doi.org/10.1016/j.scs.2026.108143">DOI: 10.1016/j.scs.2026.108143</a></p>
+        </article>
         <article class="paper" id="heatwave-exposure">
           <h3><a href="https://www.sciencedirect.com/science/article/pii/S2210670726008103">Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia</a></h3>
           <p class="meta"><strong>Liu, P.</strong>, Li, X.-X., Xin, R., Yu, J., Sahany, S., Chen, C., Moise, A. F., &amp; Chew, L. W. (2026). <em>Sustainable Cities and Society</em>, 107926.</p>
@@ -291,19 +279,6 @@
             <p>Uses high-resolution regional climate projections to investigate future extreme temperatures, heatwaves, and population exposure across Southeast Asia.</p>
           </details>
           <p><a href="https://www.sciencedirect.com/science/article/pii/S0048969725011386">Read article &rarr;</a></p>
-        </article>
-      </section>
-
-      <section class="publication-group" aria-labelledby="preprints-title">
-        <h2 id="preprints-title">Preprints</h2>
-        <article class="paper" id="rooftop-pv">
-          <h3><a href="https://doi.org/10.2139/ssrn.7231795">Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore</a></h3>
-          <p class="meta"><strong>Liu, P.</strong>, Li, X.-X., Jie, P., Xin, R., Zhu, S., &amp; Chew, L. W. (2026). <em>SSRN preprint.</em></p>
-          <details>
-            <summary>Research summary</summary>
-            <p>Uses the WRF model with a building energy scheme to compare how different rooftop solar layouts affect urban air temperatures in Singapore at a fixed deployment fraction.</p>
-          </details>
-          <p><a href="https://doi.org/10.2139/ssrn.7231795">Read preprint on SSRN &rarr;</a></p>
         </article>
       </section>
     </div>
