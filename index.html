@@ -6,6 +6,7 @@
   <meta name="description" content="Puyang Liu studies urban climate, heatwave exposure, and severe weather at the National University of Singapore.">
   <meta name="theme-color" content="#000000">
   <title>Puyang Liu | Urban Climate and Extreme Weather</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&amp;display=swap">
@@ -83,15 +84,19 @@
     h3 { font-size: 1.12rem; line-height: 1.4; font-weight: 600; }
     .identity {
       display: grid;
-      grid-template-columns: minmax(0, max-content) clamp(104px, 14vw, 156px);
+      grid-template-columns: minmax(0, 1fr) clamp(156px, 21vw, 234px);
       align-items: center;
       gap: clamp(20px, 4vw, 48px);
     }
     .affiliation-logos {
       display: grid;
       gap: 12px;
+      overflow: hidden;
     }
     .affiliation-logos img { display: block; width: 100%; height: auto; }
+    /* Offset the black right margins baked into the original logo files. */
+    .affiliation-logos img:first-child { transform: translateX(4.2%); }
+    .affiliation-logos img:last-child { transform: translateX(8.35%); }
     .affiliation { font-size: clamp(1rem, 1.9vw, 1.24rem); margin: 16px 0 20px; }
     .affiliation a { color: inherit; }
     .profile-links a {
@@ -110,7 +115,7 @@
     .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .intro { font-size: clamp(1.05rem, 2vw, 1.19rem); }
     .intro p { margin: 0 0 16px; }
-    section[id] { scroll-margin-top: 20px; }
+    section[id], #gallery, #wind-hazards, #peatland { scroll-margin-top: 20px; }
     .section { margin-block: clamp(42px, 6vw, 70px); }
     .section-heading {
       display: flex;
@@ -127,6 +132,24 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px 24px;
     }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+    .gallery-grid figure { margin: 0; }
+    .gallery-grid figure > a { display: block; }
+    .gallery-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+    }
+    .gallery-grid .gallery-wide { grid-column: 1 / -1; }
+    .gallery-grid .gallery-wide img { aspect-ratio: auto; }
+    .gallery-grid figcaption { margin-top: 8px; }
+    .gallery-grid figcaption p { margin: 4px 0 0; }
     .highlight-card {
       display: block;
       color: inherit;
@@ -195,9 +218,9 @@
       .masthead { display: block; }
       .site-nav { margin-top: 8px; gap: 4px 16px; }
       .hero { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; }
-      .identity { grid-template-columns: minmax(0, max-content) clamp(68px, 17vw, 104px); gap: 12px; }
+      .identity { grid-template-columns: minmax(0, 1fr) clamp(76px, 18vw, 115px); gap: 12px; }
       .affiliation-logos { gap: 8px; }
-      .publications-layout, .columns, .highlights { grid-template-columns: minmax(0, 1fr); }
+      .publications-layout, .columns, .highlights, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
       .with-date li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; }
       .news-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     }
@@ -222,7 +245,7 @@
         <a href="./publications/index.html">Publications</a>
         <a href="#talks">Talks</a>
         <a href="#teaching">Teaching</a>
-        <a href="#portfolio">Portfolio</a>
+        <a href="#gallery">Gallery</a>
         <a href="#cv">CV</a>
       </nav>
     </div>
@@ -253,7 +276,7 @@
       </div>
       <div class="intro">
         <p>I am a PhD student in the <a href="https://cde.nus.edu.sg/dbe/">Department of the Built Environment</a> at the <a href="https://www.nus.edu.sg/">National University of Singapore</a>, supervised by <a href="https://cde.nus.edu.sg/dbe/staff/chew-lup-wai-dr/">Chew Lup Wai</a>. Before my PhD, I worked as an environmental architect and earned an MA in <a href="https://www.rca.ac.uk/study/programme-finder/environmental-architecture-urban-design-ma/">Environmental Architecture &amp; Urban Design</a> from the <a href="https://www.rca.ac.uk/">Royal College of Art</a>. My earlier research explored <a href="https://2022.rca.ac.uk/students/puyang-liu/">peatland fires, haze pollution, and environmental justice</a>. I now use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather, and to evaluate measures to reduce their impacts.</p>
-        <p>My doctoral research examines how rooftop solar deployment changes urban temperatures and building energy use in tropical cities. In Singapore, I use the Weather Research and Forecasting model coupled with urban canopy and building energy models (WRF–BEP/BEM), together with Local Climate Zones, to compare rooftop solar layouts and quantify their effects on near-surface temperatures, cooling demand, and waste heat. I also study severe convective weather in Singapore and the Maritime Continent through the Weather Science Research Programme, focusing on strong winds from systems such as Sumatra squalls. I combine radar-derived three-dimensional wind fields with wind profiler, radiosonde, and surface station observations to identify precursors to damaging gusts and evaluate radar wind retrievals. These observations help test machine-learning forecasts designed to predict heavy rainfall, strong winds, and lightning up to eight hours ahead.</p>
+        <p>My doctoral research examines how rooftop solar deployment changes urban temperatures and building energy use in tropical cities. In Singapore, I use the <a href="https://www.mmm.ucar.edu/models/wrf">Weather Research and Forecasting model</a> coupled with urban canopy and building energy models (WRF–BEP/BEM), together with Local Climate Zones, to compare rooftop solar layouts and quantify their effects on near-surface temperatures, cooling demand, and waste heat. <span id="wind-hazards">I also study severe convective weather in Singapore and the Maritime Continent through the <a href="https://www.nea.gov.sg/programmes-and-grants/weather-science-research-programme">Weather Science Research Programme</a></span>, focusing on strong winds from systems such as Sumatra squalls. I combine radar-derived three-dimensional wind fields with wind profiler, radiosonde, and surface station observations to identify precursors to damaging gusts and evaluate radar wind retrievals. These observations help test machine-learning forecasts designed to predict heavy rainfall, strong winds, and lightning up to eight hours ahead.</p>
       </div>
     </section>
 
@@ -300,7 +323,7 @@
         </li>
         <li>
           <time class="date" datetime="2026-09-19">September 19, 2026</time>
-          <span>My first-author study on nighttime and compound heatwave exposure in Southeast Asia was published in <em>Sustainable Cities and Society</em>.</span>
+          <span>Our study on nighttime and compound heatwave exposure in Southeast Asia was published in <em>Sustainable Cities and Society</em>.</span>
         </li>
         <li>
           <span class="date"><time datetime="2026-09-22">September 22</time>–<time datetime="2026-09-25">25, 2026</time></span>
@@ -328,8 +351,6 @@
     <section class="section" id="talks" aria-labelledby="talks-title">
       <div class="section-heading"><h2 id="talks-title">Selected Talks</h2></div>
       <ul class="rows with-date">
-        <li><span class="date">Sep 2026</span><span><strong>Impacts of rooftop photovoltaic panels on urban thermal environment.</strong> 7th International Conference on Countermeasures to Urban Heat Islands, Nanjing.</span></li>
-        <li><span class="date">Jun 2026</span><span><strong>Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction.</strong> International Conference of Building and Simulation, Hong Kong. Best Oral Presentation Award.</span></li>
         <li><span class="date">2025</span><span><strong>Characteristics and trends of different types of heatwaves over Southeast Asia based on ERA5-Land.</strong> 12th International Conference on Urban Climate, Rotterdam. <a href="https://meetingorganizer.copernicus.org/ICUC12/ICUC12-185.html">Conference abstract</a></span></li>
       </ul>
     </section>
@@ -342,19 +363,46 @@
       </article>
     </section>
 
-    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="section-heading"><h2 id="portfolio-title">Portfolio</h2></div>
-      <div class="columns">
-        <article id="wind-hazards">
-          <h3>Convective Wind Hazards in the Maritime Continent</h3>
-          <p class="meta">Weather Science Research Programme · 2025–present</p>
-          <p>I use wind profilers, radiosondes, and surface weather stations to evaluate and interpret three-dimensional wind fields retrieved from radar.</p>
-        </article>
-        <article id="peatland">
-          <h3>RE:PEATLAND</h3>
-          <p class="meta">Royal College of Art and Imperial College London · 2020–2022</p>
-          <p>I contributed to an interdisciplinary design project exploring how service design and climate finance could help turn peatland restoration outcomes into carbon credits. <a href="https://2022.rca.ac.uk/students/puyang-liu/">Royal College of Art profile</a></p>
-        </article>
+    <section class="section" id="portfolio" aria-labelledby="gallery-title">
+      <div class="section-heading" id="gallery"><h2 id="gallery-title">Gallery</h2></div>
+      <div class="gallery-grid">
+        <figure id="peatland">
+          <a href="./gallery-peatland.png">
+            <img src="./gallery-peatland.png" alt="A mapped area of peatland in Kalimantan, with waterways and canal influence marked" width="1704" height="1383" loading="lazy">
+          </a>
+          <figcaption><h3>A Peatland in Kalimantan</h3></figcaption>
+        </figure>
+        <figure>
+          <a href="./gallery-carbon-after-fire.png">
+            <img src="./gallery-carbon-after-fire.png" alt="A textured peat landscape above a colored diagram of the soil in section" width="810" height="579" loading="lazy">
+          </a>
+          <figcaption>
+            <h3>Carbon After Fire</h3>
+            <p>Fire rewrites the chemistry of peat and changes the lives of its microbes. At the microscopic scale, carbon keeps changing form.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="./gallery-canals.png">
+            <img src="./gallery-canals.png" alt="Mapped canals and rivers cutting through the peatlands of Kalimantan" width="1664" height="1163" loading="lazy">
+          </a>
+          <figcaption><h3>Canals</h3></figcaption>
+        </figure>
+        <figure>
+          <a href="./gallery-fire-point.png">
+            <img src="./gallery-fire-point.png" alt="Map of Kalimantan marking overlapping fire locations in red" width="879" height="729" loading="lazy">
+          </a>
+          <figcaption><h3>Fire Point</h3></figcaption>
+        </figure>
+        <figure class="gallery-wide">
+          <a href="./gallery-microbial-habitats.png">
+            <img src="./gallery-microbial-habitats.png" alt="A West Kalimantan peat landscape overlaid with colorful representations of microbial habitats" width="1425" height="528" loading="lazy">
+          </a>
+          <figcaption>
+            <h3>Microbial Habitats / Microbial Atmospheres</h3>
+            <p class="meta">Puyang Liu and Fei Cheng · West Kalimantan, Indonesia</p>
+            <p class="meta">Featured in “Take Back the Land,” <a href="https://www.researchgate.net/journal/Architectural-Design-1554-2769"><em>Architectural Design</em></a>, 92(1), 54–61, January 2022. DOI: <a href="https://doi.org/10.1002/ad.2773">10.1002/ad.2773</a>.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -372,7 +420,7 @@
         <div>
           <h3>Research &amp; Teaching</h3>
           <ul>
-            <li>Research Assistant, Weather Science Research Programme, A*STAR, 2025–present.</li>
+            <li>Research Assistant, <a href="https://www.nea.gov.sg/programmes-and-grants/weather-science-research-programme">Weather Science Research Programme</a>, A*STAR, 2025–present.</li>
             <li>Research Intern, Centre for Climate Research Singapore, 2024.</li>
             <li>Teaching Assistant, National University of Singapore, 2024.</li>
           </ul>
