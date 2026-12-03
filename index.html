@@ -1,57 +1,156 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>你的姓名 · 个人主页</title>
+  <meta name="description" content="Puyang Liu is a PhD student at the National University of Singapore studying urban climate, heat exposure, and severe weather in Southeast Asia.">
+  <title>Puyang Liu | Urban Climate and Extreme Weather</title>
   <style>
     body {
       margin: 0;
       background: #f7f8f4;
       color: #24332d;
-      font: 16px/1.8 system-ui, sans-serif;
+      font: 16px/1.7 system-ui, sans-serif;
     }
     main {
       max-width: 720px;
       margin: 0 auto;
       padding: 28px 20px 64px;
     }
-    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     a { color: #176449; }
-    header { padding: 48px 0 24px; }
-    h1 { margin: 0; font-size: clamp(36px, 8vw, 60px); }
-    h2 { margin: 0 0 8px; font-size: 22px; }
-    header p { margin: 4px 0 0; color: #52635a; }
-    section { border-top: 1px solid #cfd8cf; padding: 22px 0; }
-    section p { margin: 0; }
+    header { padding: 48px 0 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(36px, 8vw, 60px); line-height: 1.1; }
+    h2 { margin: 0 0 12px; font-size: 24px; }
+    h3 { margin: 24px 0 4px; font-size: 18px; line-height: 1.45; }
+    header p, .detail { color: #52635a; }
+    header p { margin: 0; }
+    header .role { font-size: 18px; }
+    section { border-top: 1px solid #cfd8cf; padding: 24px 0; }
+    section p { margin: 0 0 12px; }
+    section > :last-child { margin-bottom: 0; }
+    ul { margin: 0 0 12px; padding-left: 1.3rem; }
+    li + li { margin-top: 10px; }
+    .publications li + li { margin-top: 16px; }
   </style>
 </head>
 <body>
   <main>
-    <nav aria-label="页面导航">
-      <a href="#about">关于我</a>
-      <a href="#projects">研究与项目</a>
-      <a href="#contact">联系方式</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education &amp; Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
 
     <header>
-      <h1>你的姓名</h1>
-      <p>你的身份 · 你的学校或机构</p>
+      <h1>Puyang Liu</h1>
+      <p class="role">PhD Student in Built Environment</p>
+      <p>Department of the Built Environment, College of Design and Engineering</p>
+      <p>National University of Singapore</p>
     </header>
 
     <section id="about">
-      <h2>关于我</h2>
-      <p>你好！在这里用两三句话介绍你的背景、兴趣和目前在做的事情。</p>
+      <h2>About Me</h2>
+      <p>I am a PhD student in the Department of the Built Environment at the National University of Singapore, supervised by Dr Lup Wai Chew. I use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather.</p>
+      <p>In Singapore, I investigate how the placement of rooftop solar panels affects neighborhood temperatures and building cooling demand. Across Southeast Asia, I study how climate change and shifting population patterns shape exposure to daytime, nighttime, and compound heatwaves. As a research assistant with the Weather Science Research Programme, I also study strong wind events and assess radar-derived wind fields using independent observations.</p>
+      <p>My background in environmental architecture at the Royal College of Art informs how I connect atmospheric science with questions about urban design and climate adaptation.</p>
     </section>
 
-    <section id="projects">
-      <h2>研究与项目</h2>
-      <p>在这里介绍一项你做过的研究、课程项目或个人作品。</p>
+    <section id="research">
+      <h2>Research</h2>
+      <h3>Research Interests</h3>
+      <ul>
+        <li><strong>Urban climate and energy modeling.</strong> Urban heat islands, rooftop photovoltaics, Local Climate Zones, and urban building energy demand.</li>
+        <li><strong>Heatwaves and population exposure.</strong> Changes in tropical heat extremes and the roles of climate, urbanization, and population redistribution.</li>
+        <li><strong>Severe convective weather.</strong> Sumatra squalls, extreme wind gusts, and radar-based wind retrievals in Singapore and the Maritime Continent.</li>
+        <li><strong>Urban airflow and ventilation.</strong> Computational fluid dynamics (CFD) modeling of outdoor ventilation and pedestrian-level winds in dense urban areas.</li>
+      </ul>
+
+      <h3>Rooftop Solar, Urban Heat, and Cooling Demand</h3>
+      <p class="detail">2025–present · Singapore</p>
+      <p>I use the Weather Research and Forecasting (WRF) model, coupled with urban canopy and building energy models (BEP/BEM), to examine how different rooftop solar deployment patterns affect outdoor temperatures, cooling demand, and waste heat across Singapore’s Local Climate Zones.</p>
+
+      <h3>Heatwaves and Population Exposure in Southeast Asia</h3>
+      <p class="detail">2024–2025 · National University of Singapore and Centre for Climate Research Singapore</p>
+      <p>I use ERA5-Land and observation-constrained datasets to study trends in daytime, nighttime, and compound heatwaves. I examine how changes in climate, population growth, and the geographic overlap between rising heat and population growth contribute to exposure.</p>
+
+      <h3>Convective Wind Hazards in the Maritime Continent</h3>
+      <p class="detail">2025–present · Weather Science Research Programme</p>
+      <p>I contribute to a project developing machine-learning methods to predict lightning, heavy rainfall, and strong winds. My work focuses on convective wind hazards and uses wind profilers, radiosondes, and surface weather stations to evaluate and interpret three-dimensional wind fields retrieved from radar.</p>
+
+      <h3>RE:PEATLAND — Carbon Finance for Peatland Restoration</h3>
+      <p class="detail">2020–2022 · Royal College of Art and Imperial College London</p>
+      <p>I contributed to an interdisciplinary design project exploring how service design and climate finance could help turn peatland restoration outcomes into carbon credits.</p>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <h3>Journal Articles</h3>
+      <ul class="publications">
+        <li><strong>Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia.</strong><br>
+          <strong>Liu, P.</strong>, Li, X.-X., Xin, R., Yu, J., Sahany, S., Chen, C., Moise, A. F., &amp; Chew, L. W. (2026). <em>Sustainable Cities and Society</em>, 107926.
+          <a href="https://www.sciencedirect.com/science/article/pii/S2210670726008103">Article</a>
+        </li>
+        <li><strong>Estimating Reynolds number scaling thresholds in urban street canyon flows using a CFD-derived generalized linear model.</strong><br>
+          Zhu, S., Li, H., Chen, G., <strong>Liu, P.</strong>, Ye, J., Liu, C.-H., &amp; Chew, L. W. (2026). <em>Developments in the Built Environment</em>, 27, 101015.
+          <a href="https://www.sciencedirect.com/science/article/pii/S2666165926001730">Article</a>
+        </li>
+        <li><strong>Microclimate-integrated urban building energy modeling (MUBEM): Spatiotemporal analysis of climate-driven energy use in Shanghai and Singapore.</strong><br>
+          Jie, P., Tian, S., <strong>Liu, P.</strong>, Wang, J., Santamouris, M., Hu, M., &amp; Shi, X. (2026). <em>Building and Environment</em>, 301, 114749.
+          <a href="https://www.sciencedirect.com/science/article/pii/S0360132326005548">Article</a>
+        </li>
+        <li><strong>High-resolution dynamically downscaled projections of future extreme temperatures, heatwaves and exposure in Southeast Asia.</strong><br>
+          Yu, J., Moise, A. F., Sahany, S., Prasanna, V., Chua, X. R., Chen, C., Hassim, M. E. E., Lim, G., Luo, F., Kumar, A., <strong>Liu, P.</strong>, &amp; Raavi, P. H. (2025). <em>Science of The Total Environment</em>, 980, 179501.
+          <a href="https://www.sciencedirect.com/science/article/pii/S0048969725011386">Article</a>
+        </li>
+      </ul>
+
+      <h3>Preprint</h3>
+      <ul class="publications">
+        <li><strong>Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore.</strong><br>
+          <strong>Liu, P.</strong>, Li, X.-X., Jie, P., Xin, R., Zhu, S., &amp; Chew, L. W. (2026). <em>SSRN preprint.</em>
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7231795">Preprint</a>
+        </li>
+      </ul>
+
+      <h3>Selected Presentations</h3>
+      <ul>
+        <li>“Impacts of rooftop photovoltaic panels on urban thermal environment: A study in Singapore with WRF and Local Climate Zones.” Oral presentation at the 7th International Conference on Countermeasures to Urban Heat Islands (IC2UHI), Nanjing, 2026.</li>
+        <li>“Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore.” Oral presentation at the International Conference of Building and Simulation (BAS), Hong Kong, 2026. Best Oral Presentation Award.</li>
+        <li>“Characteristics and trends of different types of heatwaves over Southeast Asia based on ERA5-Land.” 12th International Conference on Urban Climate (ICUC12), Rotterdam, 2025. <a href="https://meetingorganizer.copernicus.org/ICUC12/ICUC12-185.html">Conference abstract</a></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>Education &amp; Experience</h2>
+      <h3>Education</h3>
+      <ul>
+        <li><strong>National University of Singapore</strong> — PhD in Built Environment, 2023–present. Supervisor: Dr Lup Wai Chew.</li>
+        <li><strong>Sun Yat-sen University</strong> — Visiting Graduate Student, School of Atmospheric Sciences, December 2024–July 2025. Host supervisor: Prof. Xian-Xiang Li.</li>
+        <li><strong>Royal College of Art</strong> — MA in Environmental Architecture, 2020–2022.</li>
+        <li><strong>Beijing University of Agriculture</strong> — Bachelor’s degree in Environmental Design, 2016–2020.</li>
+      </ul>
+
+      <h3>Research &amp; Teaching</h3>
+      <ul>
+        <li><strong>Research Assistant</strong> — Weather Science Research Programme, A*STAR, Singapore, 2025–present.</li>
+        <li><strong>Teaching Assistant</strong> — BPS5112, Green Building Integration and Evaluation Studio, National University of Singapore, 2024.</li>
+        <li><strong>Research Intern</strong> — Centre for Climate Research Singapore, National Environment Agency, 2024.</li>
+      </ul>
+
+      <h3>Selected Honors</h3>
+      <ul>
+        <li>Best Oral Presentation Award, International Conference of Building and Simulation (BAS), 2026.</li>
+        <li>Outstanding Graduation Project, <em>Coexistence with Fire</em>, Royal College of Art, 2022.</li>
+        <li>Terra Carta Design Lab semifinalist, RE:PEAT, 2022.</li>
+      </ul>
     </section>
 
     <section id="contact">
-      <h2>联系方式</h2>
-      <p>在这里填写你愿意公开的邮箱或个人主页链接。</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:liu_puyang@u.nus.edu">liu_puyang@u.nus.edu</a> · <a href="https://www.linkedin.com/in/puyang-liu09/">LinkedIn</a></p>
     </section>
   </main>
 </body>
