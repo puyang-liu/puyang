@@ -165,12 +165,16 @@
       aspect-ratio: 1.75;
       object-fit: cover;
       background: var(--paper);
+    }
+    .highlight-media.map { object-fit: contain; }
+    .highlight-media, .gallery-grid img {
       filter: grayscale(1);
       transition: filter .3s ease;
     }
-    .highlight-media.map { object-fit: contain; }
     .highlight-card:hover .highlight-media,
-    .highlight-card:focus-visible .highlight-media { filter: grayscale(0); }
+    .highlight-card:focus-visible .highlight-media,
+    .gallery-grid figure > a:hover img,
+    .gallery-grid figure > a:focus-visible img { filter: grayscale(0); }
     .highlight-copy { padding: 15px 18px 16px; }
     .highlight-copy p { margin: 4px 0 0; font-size: .93rem; }
     .rows { list-style: none; margin: 0; padding: 0; }
@@ -229,10 +233,10 @@
       .portrait { width: 90px; }
     }
     @media (hover: none) {
-      .highlight-media { filter: grayscale(0); }
+      .highlight-media, .gallery-grid img { filter: grayscale(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .highlight-media { transition: none; }
+      .highlight-media, .gallery-grid img { transition: none; }
     }
   </style>
 </head>
