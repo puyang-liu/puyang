@@ -27,6 +27,8 @@
       background: var(--paper);
       color: var(--ink);
       font: 1rem/1.65 var(--sans);
+      text-align: justify;
+      text-justify: inter-word;
     }
     a { color: var(--accent); text-underline-offset: .22em; }
     a:hover { color: var(--ink); }
@@ -129,44 +131,21 @@
     .highlight-card:hover .highlight-title,
     .highlight-card:focus-visible .highlight-title { color: var(--accent); }
     .highlight-media {
-      position: relative;
+      display: block;
       overflow: hidden;
-      aspect-ratio: 2.25;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.75;
+      object-fit: cover;
+      background: var(--tint);
       filter: grayscale(1);
       transition: filter .3s ease;
     }
+    .highlight-media.map { object-fit: contain; }
     .highlight-card:hover .highlight-media,
     .highlight-card:focus-visible .highlight-media { filter: grayscale(0); }
     .highlight-copy { padding: 15px 18px 16px; }
     .highlight-copy p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
-    .solar {
-      background: radial-gradient(circle at 68% 34%, #f8d390 0 11%, transparent 11.3%), linear-gradient(145deg, #f7ede0 36%, #e7ac77);
-    }
-    .solar::after {
-      content: "";
-      position: absolute;
-      inset: 43% 10% -16% 9%;
-      transform: skewX(-28deg);
-      border: 3px solid #eeede0;
-      background-color: #28556b;
-      background-image: linear-gradient(#a4c5c6 1px, transparent 1px), linear-gradient(90deg, #a4c5c6 1px, transparent 1px);
-      background-size: 23px 17px;
-      box-shadow: 0 8px 0 #25404d;
-    }
-    .heat {
-      background:
-        repeating-radial-gradient(ellipse at 83% 28%, transparent 0 15px, #fff9e08a 16px 17px, transparent 18px 27px),
-        radial-gradient(ellipse at 83% 28%, #fff199 2%, #ee9464 25%, #cf566e 50%, #504682 82%);
-    }
-    .wind {
-      background:
-        repeating-radial-gradient(ellipse at 9% 92%, transparent 0 13px, #cbf2d2a6 14px 15px, transparent 16px 34px),
-        linear-gradient(160deg, #172d53, #298579 65%, #b5d79e);
-    }
-    .peat {
-      background: repeating-linear-gradient(165deg, #0000 0 13px, #433b2f23 14px 15px, #0000 16px 29px),
-        linear-gradient(3deg, #654037 0 19%, #ae684f 20% 43%, #bda570 44% 59%, #74977b 60% 77%, #bad2ae 78%);
-    }
     .rows { list-style: none; margin: 0; padding: 0; }
     .rows li { padding-block: 11px; border-bottom: 1px solid var(--line); }
     .rows li:first-child { padding-top: 0; }
@@ -259,7 +238,7 @@
         </div>
       </div>
       <div class="intro">
-        <p>I am a PhD student in the <a href="https://cde.nus.edu.sg/dbe/">Department of the Built Environment</a> at the <a href="https://www.nus.edu.sg/">National University of Singapore</a>, supervised by <a href="https://cde.nus.edu.sg/dbe/staff/chew-lup-wai-dr/">Chew Lup Wai</a>. Before my PhD, I worked as an environmental architect and earned an <a href="https://www.rca.ac.uk/study/programme-finder/environmental-architecture-ma/">MA in Environmental Architecture</a> from the <a href="https://www.rca.ac.uk/">Royal College of Art</a>. My earlier research explored <a href="https://2022.rca.ac.uk/students/puyang-liu/">peatland fires, smoke pollution, and environmental justice in Indonesia</a>. I now use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather.</p>
+        <p>I am a PhD student in the <a href="https://cde.nus.edu.sg/dbe/">Department of the Built Environment</a> at the <a href="https://www.nus.edu.sg/">National University of Singapore</a>, supervised by <a href="https://cde.nus.edu.sg/dbe/staff/chew-lup-wai-dr/">Chew Lup Wai</a>. Before my PhD, I worked as an environmental architect and earned an MA in <a href="https://www.rca.ac.uk/study/programme-finder/environmental-architecture-urban-design-ma/">Environmental Architecture &amp; Urban Design</a> from the <a href="https://www.rca.ac.uk/">Royal College of Art</a>. My earlier research explored <a href="https://2022.rca.ac.uk/students/puyang-liu/">peatland fires, haze pollution, and environmental justice</a>. I now use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather, and to evaluate measures to reduce their impacts.</p>
         <p>My doctoral research examines how rooftop solar deployment changes urban temperatures and building energy use in tropical cities. In Singapore, I use the Weather Research and Forecasting model coupled with urban canopy and building energy models (WRF–BEP/BEM), together with Local Climate Zones, to compare rooftop solar layouts and quantify their effects on near-surface temperatures, cooling demand, and waste heat. I also study severe convective weather in Singapore and the Maritime Continent through the Weather Science Research Programme, focusing on strong winds from systems such as Sumatra squalls. I combine radar-derived three-dimensional wind fields with wind profiler, radiosonde, and surface station observations to identify precursors to damaging gusts and evaluate radar wind retrievals. These observations help test machine-learning forecasts designed to predict heavy rainfall, strong winds, and lightning up to eight hours ahead.</p>
       </div>
     </section>
@@ -268,28 +247,28 @@
       <div class="section-heading"><h2 id="highlights-title">Highlights</h2></div>
       <div class="highlights">
         <a class="highlight-card" href="./publications/index.html#rooftop-pv">
-          <div class="highlight-media solar" aria-hidden="true"></div>
+          <img class="highlight-media" src="./highlight-rooftop-solar.png" alt="Solar panels in front of the Singapore skyline" width="852" height="662" loading="lazy">
           <div class="highlight-copy">
             <h3 class="highlight-title">Rooftop Solar and Urban Heat</h3>
             <p>Modeling how solar panel placement changes local temperatures in Singapore.</p>
           </div>
         </a>
         <a class="highlight-card" href="./publications/index.html#heatwave-exposure">
-          <div class="highlight-media heat" aria-hidden="true"></div>
+          <img class="highlight-media map" src="./highlight-heatwave-exposure.png" alt="Map of Southeast Asia with red shading" width="648" height="435" loading="lazy">
           <div class="highlight-copy">
             <h3 class="highlight-title">Heatwave Exposure in Southeast Asia</h3>
             <p>Examining the roles of climate and population in nighttime and compound heatwaves.</p>
           </div>
         </a>
         <a class="highlight-card" href="#wind-hazards">
-          <div class="highlight-media wind" aria-hidden="true"></div>
+          <img class="highlight-media map" src="./highlight-convective-winds.png" alt="Weather radar map showing a band of storms" width="750" height="825" loading="lazy">
           <div class="highlight-copy">
             <h3 class="highlight-title">Convective Wind Hazards</h3>
             <p>Evaluating radar-derived winds against independent weather observations.</p>
           </div>
         </a>
         <a class="highlight-card" href="#peatland">
-          <div class="highlight-media peat" aria-hidden="true"></div>
+          <img class="highlight-media" src="./highlight-peatland.png" alt="Aerial view of fire and haze spreading across a landscape" width="1044" height="864" loading="lazy">
           <div class="highlight-copy">
             <h3 class="highlight-title">RE:PEATLAND</h3>
             <p>Exploring carbon finance and service design for peatland restoration.</p>
@@ -301,9 +280,9 @@
     <section class="section" id="news" aria-labelledby="news-title">
       <div class="section-heading"><h2 id="news-title">Recent News</h2></div>
       <ul class="rows with-date">
+        <li><time class="date" datetime="2026-12">Dec 2026</time><span>Our <a href="./publications/index.html#rooftop-pv">Singapore rooftop solar study</a> was published in <em>Sustainable Cities and Society</em>.</span></li>
         <li><span class="date">2026</span><span>My first-author paper on <a href="./publications/index.html#heatwave-exposure">heatwave exposure in Southeast Asia</a> appeared in <em>Sustainable Cities and Society</em>.</span></li>
         <li><time class="date" datetime="2026-09">Sep 2026</time><span>I presented our research on rooftop photovoltaics, urban temperatures, and Local Climate Zones at IC2UHI in Nanjing.</span></li>
-        <li><time class="date" datetime="2026-08">Aug 2026</time><span>Our <a href="./publications/index.html#rooftop-pv">Singapore rooftop solar study</a> is available as an SSRN preprint.</span></li>
         <li><time class="date" datetime="2026-06">Jun 2026</time><span>I received the Best Oral Presentation Award at the International Conference of Building and Simulation in Hong Kong.</span></li>
       </ul>
     </section>
@@ -314,9 +293,9 @@
         <a href="./publications/index.html">View publications &rarr;</a>
       </div>
       <ul class="rows">
+        <li><a href="./publications/index.html#rooftop-pv">Spatial allocation of rooftop photovoltaics and urban thermal responses in Singapore</a><br><span class="meta"><em>Sustainable Cities and Society</em>, 2026</span></li>
         <li><a href="./publications/index.html#heatwave-exposure">Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia</a><br><span class="meta"><em>Sustainable Cities and Society</em>, 2026</span></li>
         <li><a href="./publications/index.html#mubem">Microclimate-integrated urban building energy modeling in Shanghai and Singapore</a><br><span class="meta"><em>Building and Environment</em>, 2026</span></li>
-        <li><a href="./publications/index.html#rooftop-pv">Spatial allocation of rooftop photovoltaics and urban thermal responses in Singapore</a><br><span class="meta">SSRN preprint, 2026</span></li>
       </ul>
     </section>
 
@@ -359,9 +338,9 @@
         <div>
           <h3>Education</h3>
           <ul>
-            <li>Built Environment, National University of Singapore, 2023–present.</li>
-            <li>Visiting Graduate Student, School of Atmospheric Sciences, Sun Yat-sen University, 2024–2025.</li>
-            <li>Environmental Architecture, Royal College of Art, 2020–2022.</li>
+            <li>The Built Environment, National University of Singapore.</li>
+            <li>Exchange Student, School of Atmospheric Sciences, Sun Yat-sen University.</li>
+            <li>Environmental Architecture and Urban Design, Royal College of Art.</li>
           </ul>
         </div>
         <div>
