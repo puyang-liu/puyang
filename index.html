@@ -3,155 +3,395 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Puyang Liu is a PhD student at the National University of Singapore studying urban climate, heat exposure, and severe weather in Southeast Asia.">
+  <meta name="description" content="Puyang Liu studies urban climate, heatwave exposure, and severe weather at the National University of Singapore.">
+  <meta name="theme-color" content="#fbfaf7">
   <title>Puyang Liu | Urban Climate and Extreme Weather</title>
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --ink: #192522;
+      --muted: #52605b;
+      --accent: #1d685a;
+      --line: #d8ded7;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #f7f8f4;
-      color: #24332d;
-      font: 16px/1.7 system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
-    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    a { color: #176449; }
-    header { padding: 48px 0 28px; }
-    h1 { margin: 0 0 8px; font-size: clamp(36px, 8vw, 60px); line-height: 1.1; }
-    h2 { margin: 0 0 12px; font-size: 24px; }
-    h3 { margin: 24px 0 4px; font-size: 18px; line-height: 1.45; }
-    header p, .detail { color: #52635a; }
-    header p { margin: 0; }
-    header .role { font-size: 18px; }
-    section { border-top: 1px solid #cfd8cf; padding: 24px 0; }
-    section p { margin: 0 0 12px; }
-    section > :last-child { margin-bottom: 0; }
-    ul { margin: 0 0 12px; padding-left: 1.3rem; }
-    li + li { margin-top: 10px; }
-    .publications li + li { margin-top: 16px; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead, .page, .footer-inner {
+      width: min(100% - 48px, 1080px);
+      margin-inline: auto;
+    }
+    .masthead {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      padding-block: 14px;
+    }
+    .wordmark {
+      color: var(--ink);
+      font: 700 1.28rem/1.2 var(--serif);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav, .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 22px;
+    }
+    .site-nav a {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      letter-spacing: .025em;
+      text-decoration: none;
+      padding-block: 4px;
+    }
+    .site-nav a:hover, .site-nav [aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(130px, 19vw, 220px);
+      align-items: center;
+      gap: 32px;
+      padding-block: clamp(42px, 8vw, 94px) clamp(30px, 5vw, 62px);
+    }
+    h1, h2, h3 { margin-block: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .99; letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.2; }
+    h3 { font-size: 1.12rem; line-height: 1.4; }
+    .affiliation { font-size: clamp(1rem, 1.9vw, 1.24rem); color: var(--muted); margin: 16px 0 20px; }
+    .affiliation a { color: inherit; }
+    .profile-links a {
+      font-size: .92rem;
+      font-weight: 650;
+    }
+    .portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #e2ebe4;
+      background-image: repeating-radial-gradient(ellipse at 20% 90%, transparent 0 13px, #bccfc3 14px, transparent 15px 22px);
+      border: 1px solid #c5d7cc;
+      color: #204c40;
+      font: 400 clamp(2.2rem, 5vw, 4rem)/1 var(--serif);
+    }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .intro { max-width: 815px; font-size: clamp(1.05rem, 2vw, 1.19rem); }
+    .intro p { margin: 0 0 16px; }
+    section[id] { scroll-margin-top: 20px; }
+    .section { margin-block: clamp(42px, 6vw, 70px); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .highlights, .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+    }
+    .highlight-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .highlight-card:hover .highlight-title,
+    .highlight-card:focus-visible .highlight-title { color: var(--accent); }
+    .highlight-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2.25;
+      filter: grayscale(1);
+      transition: filter .3s ease;
+    }
+    .highlight-card:hover .highlight-media,
+    .highlight-card:focus-visible .highlight-media { filter: grayscale(0); }
+    .highlight-copy { padding: 15px 18px 16px; }
+    .highlight-copy p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+    .solar {
+      background: radial-gradient(circle at 68% 34%, #f8d390 0 11%, transparent 11.3%), linear-gradient(145deg, #f7ede0 36%, #e7ac77);
+    }
+    .solar::after {
+      content: "";
+      position: absolute;
+      inset: 43% 10% -16% 9%;
+      transform: skewX(-28deg);
+      border: 3px solid #eeede0;
+      background-color: #28556b;
+      background-image: linear-gradient(#a4c5c6 1px, transparent 1px), linear-gradient(90deg, #a4c5c6 1px, transparent 1px);
+      background-size: 23px 17px;
+      box-shadow: 0 8px 0 #25404d;
+    }
+    .heat {
+      background:
+        repeating-radial-gradient(ellipse at 83% 28%, transparent 0 15px, #fff9e08a 16px 17px, transparent 18px 27px),
+        radial-gradient(ellipse at 83% 28%, #fff199 2%, #ee9464 25%, #cf566e 50%, #504682 82%);
+    }
+    .wind {
+      background:
+        repeating-radial-gradient(ellipse at 9% 92%, transparent 0 13px, #cbf2d2a6 14px 15px, transparent 16px 34px),
+        linear-gradient(160deg, #172d53, #298579 65%, #b5d79e);
+    }
+    .peat {
+      background: repeating-linear-gradient(165deg, #0000 0 13px, #433b2f23 14px 15px, #0000 16px 29px),
+        linear-gradient(3deg, #654037 0 19%, #ae684f 20% 43%, #bda570 44% 59%, #74977b 60% 77%, #bad2ae 78%);
+    }
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { padding-block: 11px; border-bottom: 1px solid var(--line); }
+    .rows li:first-child { padding-top: 0; }
+    .rows li:last-child { border-bottom: 0; }
+    .with-date li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 12px; }
+    .date, .meta { color: var(--muted); font-size: .91rem; }
+    .date { font-variant-numeric: tabular-nums; }
+    .entry + .entry { margin-top: 20px; }
+    .entry p, .entry .meta { margin: 5px 0 0; }
+    .publications-layout {
+      display: grid;
+      grid-template-columns: minmax(140px, 205px) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(24px, 6vw, 72px);
+      margin-block: clamp(38px, 7vw, 88px);
+    }
+    .publications-layout aside { padding: 16px 16px 19px; border: 1px solid var(--line); }
+    .publications-layout aside p { margin: 5px 0 12px; }
+    .publications-layout aside .profile-links { gap: 4px 14px; }
+    .publications-title { font-size: clamp(2.8rem, 5.7vw, 4.7rem); }
+    .paper { border-top: 1px solid var(--line); padding-block: 18px; }
+    .paper h3 { font-size: 1.18rem; }
+    .paper h3 a { text-decoration-thickness: 1px; }
+    .paper p { margin: 6px 0 0; }
+    .paper details { margin-top: 7px; }
+    .paper summary { width: fit-content; cursor: pointer; color: var(--accent); }
+    .publication-group { margin-top: 30px; }
+    .publication-group h2 { margin-bottom: 10px; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-block: 21px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 670px) {
+      .masthead, .page, .footer-inner { width: calc(100% - 32px); }
+      .masthead { display: block; }
+      .site-nav { margin-top: 8px; gap: 4px 16px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 92px; gap: 12px; }
+      .publications-layout, .columns, .highlights { grid-template-columns: minmax(0, 1fr); }
+      .with-date li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; }
+    }
+    @media (max-width: 380px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .portrait { width: 90px; }
+    }
+    @media (hover: none) {
+      .highlight-media { filter: grayscale(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .highlight-media { transition: none; }
+    }
   </style>
 </head>
-<body>
-  <main>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#education">Education &amp; Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<body id="top">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="wordmark" href="./index.html">Puyang Liu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#news">News</a>
+        <a href="./publications/index.html">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#cv">CV</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-      <h1>Puyang Liu</h1>
-      <p class="role">PhD Student in Built Environment</p>
-      <p>Department of the Built Environment, College of Design and Engineering</p>
-      <p>National University of Singapore</p>
-    </header>
-
-    <section id="about">
-      <h2>About Me</h2>
-      <p>I am a PhD student in the Department of the Built Environment at the National University of Singapore, supervised by Dr Lup Wai Chew. I use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather.</p>
-      <p>In Singapore, I investigate how the placement of rooftop solar panels affects neighborhood temperatures and building cooling demand. Across Southeast Asia, I study how climate change and shifting population patterns shape exposure to daytime, nighttime, and compound heatwaves. As a research assistant with the Weather Science Research Programme, I also study strong wind events and assess radar-derived wind fields using independent observations.</p>
-      <p>My background in environmental architecture at the Royal College of Art informs how I connect atmospheric science with questions about urban design and climate adaptation.</p>
+  <main class="page">
+    <section id="about" aria-labelledby="profile-name">
+      <div class="hero">
+        <div>
+          <h1 id="profile-name">Puyang Liu</h1>
+          <p class="affiliation">PhD Student in Built Environment<br><a href="https://www.nus.edu.sg/">National University of Singapore</a></p>
+          <div class="profile-links">
+            <a href="mailto:liu_puyang@u.nus.edu">Email</a>
+            <a href="https://www.linkedin.com/in/puyang-liu09/">LinkedIn</a>
+            <a href="https://github.com/puyang-liu">GitHub</a>
+            <a href="#cv">CV</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <span aria-hidden="true">PL</span>
+          <!-- To show a headshot, upload profile.jpg next to index.html and uncomment the image below. -->
+          <!-- <img src="./profile.jpg" alt="Puyang Liu" width="220" height="220"> -->
+        </div>
+      </div>
+      <div class="intro">
+        <p>I am a PhD student in the <a href="https://cde.nus.edu.sg/dbe/">Department of the Built Environment</a> at the National University of Singapore, supervised by <a href="https://cde.nus.edu.sg/dbe/about-us/faculty-research-2/">Dr Lup Wai Chew</a>. I use atmospheric models and observations to study how cities in Southeast Asia experience extreme heat and severe weather.</p>
+        <p>My research examines how rooftop solar placement affects urban temperatures and building cooling demand, how changes in climate and population shape heatwave exposure, and how radar-derived wind fields can help characterize severe convective winds. My background in environmental architecture informs how I connect atmospheric science with urban design and climate adaptation.</p>
+      </div>
     </section>
 
-    <section id="research">
-      <h2>Research</h2>
-      <h3>Research Interests</h3>
-      <ul>
-        <li><strong>Urban climate and energy modeling.</strong> Urban heat islands, rooftop photovoltaics, Local Climate Zones, and urban building energy demand.</li>
-        <li><strong>Heatwaves and population exposure.</strong> Changes in tropical heat extremes and the roles of climate, urbanization, and population redistribution.</li>
-        <li><strong>Severe convective weather.</strong> Sumatra squalls, extreme wind gusts, and radar-based wind retrievals in Singapore and the Maritime Continent.</li>
-        <li><strong>Urban airflow and ventilation.</strong> Computational fluid dynamics (CFD) modeling of outdoor ventilation and pedestrian-level winds in dense urban areas.</li>
-      </ul>
-
-      <h3>Rooftop Solar, Urban Heat, and Cooling Demand</h3>
-      <p class="detail">2025–present · Singapore</p>
-      <p>I use the Weather Research and Forecasting (WRF) model, coupled with urban canopy and building energy models (BEP/BEM), to examine how different rooftop solar deployment patterns affect outdoor temperatures, cooling demand, and waste heat across Singapore’s Local Climate Zones.</p>
-
-      <h3>Heatwaves and Population Exposure in Southeast Asia</h3>
-      <p class="detail">2024–2025 · National University of Singapore and Centre for Climate Research Singapore</p>
-      <p>I use ERA5-Land and observation-constrained datasets to study trends in daytime, nighttime, and compound heatwaves. I examine how changes in climate, population growth, and the geographic overlap between rising heat and population growth contribute to exposure.</p>
-
-      <h3>Convective Wind Hazards in the Maritime Continent</h3>
-      <p class="detail">2025–present · Weather Science Research Programme</p>
-      <p>I contribute to a project developing machine-learning methods to predict lightning, heavy rainfall, and strong winds. My work focuses on convective wind hazards and uses wind profilers, radiosondes, and surface weather stations to evaluate and interpret three-dimensional wind fields retrieved from radar.</p>
-
-      <h3>RE:PEATLAND — Carbon Finance for Peatland Restoration</h3>
-      <p class="detail">2020–2022 · Royal College of Art and Imperial College London</p>
-      <p>I contributed to an interdisciplinary design project exploring how service design and climate finance could help turn peatland restoration outcomes into carbon credits.</p>
+    <section class="section" id="highlights" aria-labelledby="highlights-title">
+      <div class="section-heading"><h2 id="highlights-title">Highlights</h2></div>
+      <div class="highlights">
+        <a class="highlight-card" href="./publications/index.html#rooftop-pv">
+          <div class="highlight-media solar" aria-hidden="true"></div>
+          <div class="highlight-copy">
+            <h3 class="highlight-title">Rooftop Solar and Urban Heat</h3>
+            <p>Modeling how solar panel placement changes local temperatures in Singapore.</p>
+          </div>
+        </a>
+        <a class="highlight-card" href="./publications/index.html#heatwave-exposure">
+          <div class="highlight-media heat" aria-hidden="true"></div>
+          <div class="highlight-copy">
+            <h3 class="highlight-title">Heatwave Exposure in Southeast Asia</h3>
+            <p>Examining the roles of climate and population in nighttime and compound heatwaves.</p>
+          </div>
+        </a>
+        <a class="highlight-card" href="#wind-hazards">
+          <div class="highlight-media wind" aria-hidden="true"></div>
+          <div class="highlight-copy">
+            <h3 class="highlight-title">Convective Wind Hazards</h3>
+            <p>Evaluating radar-derived winds against independent weather observations.</p>
+          </div>
+        </a>
+        <a class="highlight-card" href="#peatland">
+          <div class="highlight-media peat" aria-hidden="true"></div>
+          <div class="highlight-copy">
+            <h3 class="highlight-title">RE:PEATLAND</h3>
+            <p>Exploring carbon finance and service design for peatland restoration.</p>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <section id="publications">
-      <h2>Selected Publications</h2>
-      <h3>Journal Articles</h3>
-      <ul class="publications">
-        <li><strong>Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia.</strong><br>
-          <strong>Liu, P.</strong>, Li, X.-X., Xin, R., Yu, J., Sahany, S., Chen, C., Moise, A. F., &amp; Chew, L. W. (2026). <em>Sustainable Cities and Society</em>, 107926.
-          <a href="https://www.sciencedirect.com/science/article/pii/S2210670726008103">Article</a>
-        </li>
-        <li><strong>Estimating Reynolds number scaling thresholds in urban street canyon flows using a CFD-derived generalized linear model.</strong><br>
-          Zhu, S., Li, H., Chen, G., <strong>Liu, P.</strong>, Ye, J., Liu, C.-H., &amp; Chew, L. W. (2026). <em>Developments in the Built Environment</em>, 27, 101015.
-          <a href="https://www.sciencedirect.com/science/article/pii/S2666165926001730">Article</a>
-        </li>
-        <li><strong>Microclimate-integrated urban building energy modeling (MUBEM): Spatiotemporal analysis of climate-driven energy use in Shanghai and Singapore.</strong><br>
-          Jie, P., Tian, S., <strong>Liu, P.</strong>, Wang, J., Santamouris, M., Hu, M., &amp; Shi, X. (2026). <em>Building and Environment</em>, 301, 114749.
-          <a href="https://www.sciencedirect.com/science/article/pii/S0360132326005548">Article</a>
-        </li>
-        <li><strong>High-resolution dynamically downscaled projections of future extreme temperatures, heatwaves and exposure in Southeast Asia.</strong><br>
-          Yu, J., Moise, A. F., Sahany, S., Prasanna, V., Chua, X. R., Chen, C., Hassim, M. E. E., Lim, G., Luo, F., Kumar, A., <strong>Liu, P.</strong>, &amp; Raavi, P. H. (2025). <em>Science of The Total Environment</em>, 980, 179501.
-          <a href="https://www.sciencedirect.com/science/article/pii/S0048969725011386">Article</a>
-        </li>
-      </ul>
-
-      <h3>Preprint</h3>
-      <ul class="publications">
-        <li><strong>Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore.</strong><br>
-          <strong>Liu, P.</strong>, Li, X.-X., Jie, P., Xin, R., Zhu, S., &amp; Chew, L. W. (2026). <em>SSRN preprint.</em>
-          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7231795">Preprint</a>
-        </li>
-      </ul>
-
-      <h3>Selected Presentations</h3>
-      <ul>
-        <li>“Impacts of rooftop photovoltaic panels on urban thermal environment: A study in Singapore with WRF and Local Climate Zones.” Oral presentation at the 7th International Conference on Countermeasures to Urban Heat Islands (IC2UHI), Nanjing, 2026.</li>
-        <li>“Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction: A WRF–BEP/BEM study of Singapore.” Oral presentation at the International Conference of Building and Simulation (BAS), Hong Kong, 2026. Best Oral Presentation Award.</li>
-        <li>“Characteristics and trends of different types of heatwaves over Southeast Asia based on ERA5-Land.” 12th International Conference on Urban Climate (ICUC12), Rotterdam, 2025. <a href="https://meetingorganizer.copernicus.org/ICUC12/ICUC12-185.html">Conference abstract</a></li>
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="section-heading"><h2 id="news-title">Recent News</h2></div>
+      <ul class="rows with-date">
+        <li><span class="date">2026</span><span>My first-author paper on <a href="./publications/index.html#heatwave-exposure">heatwave exposure in Southeast Asia</a> appeared in <em>Sustainable Cities and Society</em>.</span></li>
+        <li><time class="date" datetime="2026-09">Sep 2026</time><span>I presented our research on rooftop photovoltaics, urban temperatures, and Local Climate Zones at IC2UHI in Nanjing.</span></li>
+        <li><time class="date" datetime="2026-08">Aug 2026</time><span>Our <a href="./publications/index.html#rooftop-pv">Singapore rooftop solar study</a> is available as an SSRN preprint.</span></li>
+        <li><time class="date" datetime="2026-06">Jun 2026</time><span>I received the Best Oral Presentation Award at the International Conference of Building and Simulation in Hong Kong.</span></li>
       </ul>
     </section>
 
-    <section id="education">
-      <h2>Education &amp; Experience</h2>
-      <h3>Education</h3>
-      <ul>
-        <li><strong>National University of Singapore</strong> — PhD in Built Environment, 2023–present. Supervisor: Dr Lup Wai Chew.</li>
-        <li><strong>Sun Yat-sen University</strong> — Visiting Graduate Student, School of Atmospheric Sciences, December 2024–July 2025. Host supervisor: Prof. Xian-Xiang Li.</li>
-        <li><strong>Royal College of Art</strong> — MA in Environmental Architecture, 2020–2022.</li>
-        <li><strong>Beijing University of Agriculture</strong> — Bachelor’s degree in Environmental Design, 2016–2020.</li>
-      </ul>
-
-      <h3>Research &amp; Teaching</h3>
-      <ul>
-        <li><strong>Research Assistant</strong> — Weather Science Research Programme, A*STAR, Singapore, 2025–present.</li>
-        <li><strong>Teaching Assistant</strong> — BPS5112, Green Building Integration and Evaluation Studio, National University of Singapore, 2024.</li>
-        <li><strong>Research Intern</strong> — Centre for Climate Research Singapore, National Environment Agency, 2024.</li>
-      </ul>
-
-      <h3>Selected Honors</h3>
-      <ul>
-        <li>Best Oral Presentation Award, International Conference of Building and Simulation (BAS), 2026.</li>
-        <li>Outstanding Graduation Project, <em>Coexistence with Fire</em>, Royal College of Art, 2022.</li>
-        <li>Terra Carta Design Lab semifinalist, RE:PEAT, 2022.</li>
+    <section class="section" id="publications" aria-labelledby="publications-heading">
+      <div class="section-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <a href="./publications/index.html">View publications &rarr;</a>
+      </div>
+      <ul class="rows">
+        <li><a href="./publications/index.html#heatwave-exposure">Climatic, population, and spatial co-location contributions to nighttime and compound heatwave exposure in Southeast Asia</a><br><span class="meta"><em>Sustainable Cities and Society</em>, 2026</span></li>
+        <li><a href="./publications/index.html#mubem">Microclimate-integrated urban building energy modeling in Shanghai and Singapore</a><br><span class="meta"><em>Building and Environment</em>, 2026</span></li>
+        <li><a href="./publications/index.html#rooftop-pv">Spatial allocation of rooftop photovoltaics and urban thermal responses in Singapore</a><br><span class="meta">SSRN preprint, 2026</span></li>
       </ul>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p><a href="mailto:liu_puyang@u.nus.edu">liu_puyang@u.nus.edu</a> · <a href="https://www.linkedin.com/in/puyang-liu09/">LinkedIn</a></p>
+    <section class="section" id="talks" aria-labelledby="talks-title">
+      <div class="section-heading"><h2 id="talks-title">Selected Talks</h2></div>
+      <ul class="rows with-date">
+        <li><span class="date">Sep 2026</span><span><strong>Impacts of rooftop photovoltaic panels on urban thermal environment.</strong> 7th International Conference on Countermeasures to Urban Heat Islands, Nanjing.</span></li>
+        <li><span class="date">Jun 2026</span><span><strong>Spatial allocation of rooftop photovoltaics shapes urban thermal responses under a fixed deployment fraction.</strong> International Conference of Building and Simulation, Hong Kong. Best Oral Presentation Award.</span></li>
+        <li><span class="date">2025</span><span><strong>Characteristics and trends of different types of heatwaves over Southeast Asia based on ERA5-Land.</strong> 12th International Conference on Urban Climate, Rotterdam. <a href="https://meetingorganizer.copernicus.org/ICUC12/ICUC12-185.html">Conference abstract</a></span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="teaching" aria-labelledby="teaching-title">
+      <div class="section-heading"><h2 id="teaching-title">Teaching</h2></div>
+      <article class="entry">
+        <h3>BPS5112 · Green Building Integration and Evaluation Studio</h3>
+        <p class="meta">Teaching Assistant · National University of Singapore · 2024</p>
+      </article>
+    </section>
+
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-heading"><h2 id="portfolio-title">Portfolio</h2></div>
+      <div class="columns">
+        <article id="wind-hazards">
+          <h3>Convective Wind Hazards in the Maritime Continent</h3>
+          <p class="meta">Weather Science Research Programme · 2025–present</p>
+          <p>I use wind profilers, radiosondes, and surface weather stations to evaluate and interpret three-dimensional wind fields retrieved from radar.</p>
+        </article>
+        <article id="peatland">
+          <h3>RE:PEATLAND</h3>
+          <p class="meta">Royal College of Art and Imperial College London · 2020–2022</p>
+          <p>I contributed to an interdisciplinary design project exploring how service design and climate finance could help turn peatland restoration outcomes into carbon credits. <a href="https://2022.rca.ac.uk/students/puyang-liu/">Royal College of Art profile</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cv" aria-labelledby="cv-title">
+      <div class="section-heading"><h2 id="cv-title">Curriculum Vitae</h2></div>
+      <div class="columns">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>PhD in Built Environment, National University of Singapore, 2023–present.</li>
+            <li>Visiting Graduate Student, School of Atmospheric Sciences, Sun Yat-sen University, 2024–2025.</li>
+            <li>MA in Environmental Architecture, Royal College of Art, 2020–2022.</li>
+            <li>Bachelor’s degree in Environmental Design, Beijing University of Agriculture, 2016–2020.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Research &amp; Teaching</h3>
+          <ul>
+            <li>Research Assistant, Weather Science Research Programme, A*STAR, 2025–present.</li>
+            <li>Research Intern, Centre for Climate Research Singapore, 2024.</li>
+            <li>Teaching Assistant, National University of Singapore, 2024.</li>
+          </ul>
+          <h3>Selected Honors</h3>
+          <ul>
+            <li>Best Oral Presentation Award, BAS, 2026.</li>
+            <li>Outstanding Graduation Project, <em>Coexistence with Fire</em>, Royal College of Art, 2022.</li>
+            <li>Terra Carta Design Lab semifinalist, RE:PEAT, 2022.</li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span>Puyang Liu · Singapore</span>
+      <div class="profile-links">
+        <a href="mailto:liu_puyang@u.nus.edu">Email</a>
+        <a href="https://www.linkedin.com/in/puyang-liu09/">LinkedIn</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
